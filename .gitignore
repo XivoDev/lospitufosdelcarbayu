@@ -1,0 +1,12 @@
+# Secretos: NUNCA se suben a GitHub
+docker/.env
+
+# Archivos generados
+backend/target/
+web/node_modules/
+web/dist/
+
+# Editores
+.idea/
+.vscode/
+*.iml
