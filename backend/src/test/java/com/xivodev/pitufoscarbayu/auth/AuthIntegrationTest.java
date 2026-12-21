@@ -151,7 +151,7 @@ class AuthIntegrationTest {
     void unAdminPuedeEntrarEnLasRutasDeAdmin() throws Exception {
         String token = loginAndGetToken("admin@test.com", "password-de-admin-123");
 
-        mockMvc.perform(get("/admin/ping").header("Authorization", "Bearer " + token))
+        mockMvc.perform(get("/admin/members").header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk());
     }
 
@@ -160,7 +160,7 @@ class AuthIntegrationTest {
         createUser("socio@test.com", "password-123", Role.MEMBER);
         String token = loginAndGetToken("socio@test.com", "password-123");
 
-        mockMvc.perform(get("/admin/ping").header("Authorization", "Bearer " + token))
+        mockMvc.perform(get("/admin/members").header("Authorization", "Bearer " + token))
                 .andExpect(status().isForbidden());
     }
 

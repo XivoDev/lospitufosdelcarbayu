@@ -14,9 +14,4 @@ public class SecurityDemoController {
     public Map<String, Object> me(@AuthenticationPrincipal Jwt jwt) {
         return Map.of("id", jwt.getSubject(), "role", jwt.getClaimAsString("role"));
     }
-
-    @GetMapping("/admin/ping")
-    public Map<String, String> adminPing() {
-        return Map.of("mensaje", "Solo los administradores ven esto");
-    }
 }
